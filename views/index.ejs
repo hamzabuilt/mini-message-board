@@ -1,1 +1,17 @@
-<h1>Hello from EJS!</h1>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+  </head>
+  <body>
+    <h1><%= title %></h1>
+    <% messages.forEach(message => { %>
+      <div>
+        <h3><%= message.user %></h3>
+        <p><%= message.text %></p>
+        <small><%= message.added %></small>
+      </div>
+    <% }) %>
+  </body>
+</html>
