@@ -22,6 +22,14 @@ indexRouter.get("/new", (req, res) => {
   res.render("form", { title: "New Message" });
 });
 
+indexRouter.get("/message/:id", (req, res) => {
+  const message = messages[req.params.id];
+  if (!message) {
+    return res.status(404).send("Message not found");
+  }
+  res.render("message", { title: "Message Details", message: message });
+});
+
 indexRouter.post("/new", (req, res) => {
   const messageUser = req.body.messageUser;
   const messageText = req.body.messageText;

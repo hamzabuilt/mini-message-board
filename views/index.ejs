@@ -6,14 +6,17 @@
   </head>
   <body>
     <h1><%= title %></h1>
-    <% messages.forEach(message => { %>
+    <% messages.forEach((message, index) => { %>
       <div>
         <h3><%= message.user %></h3>
         <p><%= message.text %></p>
         <small><%= message.added %></small>
       </div>
+      <a href="/message/<%= index %>">Open</a>
     <% }) %>
-
-    <a href="/new">Add a New Message</a>
+    
+    <div>
+      <a href="/new">Add a New Message</a>
+    </div>
   </body>
 </html>
